@@ -9,16 +9,14 @@
 
 using namespace Dualys;
 
-// --- Fonctions de Configuration Dynamique (elles reviennent dans le main) ---
-
-int largest_power_of_two(const unsigned int n)
+static int largest_power_of_two(const unsigned int n)
 {
     if (n == 0)
         return 0;
     return static_cast<int>(pow(2, floor(log2(n))));
 }
 
-std::vector<NodeConfig> generate_configs(const int node_count)
+static std::vector<NodeConfig> generate_configs(const int node_count)
 {
     std::vector<NodeConfig> configs;
     configs.reserve(static_cast<std::size_t>(node_count));
@@ -34,7 +32,7 @@ std::vector<NodeConfig> generate_configs(const int node_count)
     return configs;
 }
 
-void run_node_process(const int node_id, const int node_count, const std::vector<NodeConfig> &configs)
+static void run_node_process(const int node_id, const int node_count, const std::vector<NodeConfig> &configs)
 {
     const HamonCube cube(node_count);
     HamonNode node(cube.getNode(static_cast<std::size_t>(node_id)), cube, configs);
